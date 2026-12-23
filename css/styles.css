@@ -53,6 +53,18 @@ body {
   
 }
 
+
+body.dark-mode {
+  --color-primary: #F28C5B;
+  --color-accent: #0F766E;
+  --color-text: #FFF8F0;
+  --color-background: #3A2E2A;
+}
+
+.hidden {
+  display: none;
+}
+
 img,
 picture,
 video {
