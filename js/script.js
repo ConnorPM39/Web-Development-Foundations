@@ -1,8 +1,8 @@
 
+function darkMode() {
 if (localStorage.getItem('dark-mode') === 'enabled') {
     document.body.classList.add('dark-mode');
 }
-
 
 const button = document.querySelector('#dark-mode-button');
 if (button) {
@@ -11,8 +11,9 @@ if (button) {
     localStorage.setItem('dark-mode', isDarkMode ? 'enabled' : 'disabled');
 });
 }
+}
 
-
+function validateForm() {
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
     contactForm.addEventListener('submit', function(event) {
@@ -28,7 +29,9 @@ if (contactForm) {
     
 });
 }
+}
 
+function savePII() {
 const fields = ['full_name', 'email', 'tele', 'city'];
 
 for (const id of fields) {
@@ -42,4 +45,8 @@ for (const id of fields) {
         sessionStorage.setItem(`contactForm_${id}`, input.value);
     });
 }
+}
 
+darkMode();
+validateForm();
+savePII();
