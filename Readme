@@ -28,3 +28,16 @@ assets/
 Course
 
 Created for Web Development Foundations.
+
+
+Found instructions on making a seperate branch to test and practice with.
+Additionally found instruction on creating a worktree so that I can look at main and practice at the same time.
+Notes on making changes to both.
+1> Remember to check which branch you are working on by looking at bottom left
+2> Remember to sync both folders when you make a change
+
+2 commands for making changes
+git cherry-pick (followed by the commit ID), and then sync. this will allow for targeted changes
+git checkout practice -- (and then choose a file like css/styles.css or index.html)
+
+Look up proper method for merging before attempting
