@@ -77,6 +77,7 @@ function filterPets(type) {
     const filteredPets = type === 'all' ? pets : pets.filter(pet => pet.type === type);
     renderPets(filteredPets);
     setActiveFilterButton(type);
+    localStorage.setItem('pet-filter', type);
 }
 
 function setActiveFilterButton(type) {
@@ -97,10 +98,11 @@ function initPetFilterButtons() {
             filterPets(type);
         });
     });
+    const savedFilter = localStorage.getItem('pet-filter') || 'all';
+    filterPets(savedFilter);
 }
 
 darkMode();
 validateFormSubmit();
 savePII();
-renderPets(pets);
 initPetFilterButtons();
