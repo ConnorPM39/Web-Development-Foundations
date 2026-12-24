@@ -138,8 +138,35 @@ function initProgramTabs() {
     filterProgram(savedProgram);
 }
 
+function prefillInterest() {
+    const savedProgram = localStorage.getItem('program-tab');
+    const interestField = document.querySelector(`#aoi_${savedProgram}`);
+    if (!interestField) return;
+    interestField.checked = true;
+
+}
+
+function showVolunteerInfo() {
+    const volunteerRadio = document.getElementById('aoi_volunteer');
+    const volunteerFieldset = document.getElementById('volunteerInfo');
+    if (!volunteerRadio || !volunteerFieldset) return;
+    volunteerFieldset.classList.toggle('hidden', !volunteerRadio.checked);
+}
+
+function initInterestRadios() {
+    const radios = document.querySelectorAll('input[name="aoi"]');
+    if (!radios.length) return;
+
+    radios.forEach(radio => {
+        radio.addEventListener('change', showVolunteerInfo);
+    });
+    showVolunteerInfo();
+}
+
 darkMode();
 validateFormSubmit();
 savePII();
 initPetFilterButtons();
 initProgramTabs();
+prefillInterest();
+initInterestRadios();
