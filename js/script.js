@@ -73,10 +73,34 @@ function renderPets(list) {
     });
 }
 
+function filterPets(type) {
+    const filteredPets = type === 'all' ? pets : pets.filter(pet => pet.type === type);
+    renderPets(filteredPets);
+    setActiveFilterButton(type);
+}
 
+function setActiveFilterButton(type) {
+    const buttons = document.querySelectorAll('#pet-filter-buttons [data-filter]');
+    buttons.forEach(button => {
+        const isMatch = button.dataset.filter === type;
+        button.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        button.classList.toggle('active', isMatch);
+    });
+}
 
+function initPetFilterButtons() {
+    const buttons = document.querySelectorAll('#pet-filter-buttons [data-filter]');
+    if (!buttons.length) return;
+    buttons.forEach(button => {
+        button.addEventListener('click', function() {
+            const type = this.dataset.filter;
+            filterPets(type);
+        });
+    });
+}
 
 darkMode();
 validateFormSubmit();
 savePII();
 renderPets(pets);
+initPetFilterButtons();
