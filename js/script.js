@@ -102,7 +102,44 @@ function initPetFilterButtons() {
     filterPets(savedFilter);
 }
 
+
+
+function filterProgram(program) {
+    const sections = document.querySelectorAll('#program-panels [data-panel]');
+    sections.forEach(section => {
+        const isMatch = section.dataset.panel === program;
+        section.classList.toggle('active', isMatch);
+    });
+    localStorage.setItem('program-tab', program);
+    setActiveProgramButton(program);
+}
+
+function setActiveProgramButton(program) {
+    const buttons = document.querySelectorAll('#program-filter-buttons [data-program]');
+    if (!buttons.length) return;
+    buttons.forEach(button => {
+        const isMatch = button.dataset.program === program;
+        button.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        button.classList.toggle('active', isMatch);
+    });
+
+}
+
+function initProgramTabs() {
+    const buttons = document.querySelectorAll('#program-filter-buttons [data-program]');
+    if (!buttons.length) return;
+    buttons.forEach(button => {
+        button.addEventListener('click', function() {
+            const program = this.dataset.program;
+            filterProgram(program);
+        });
+    });
+    const savedProgram = localStorage.getItem('program-tab') || 'adoption';
+    filterProgram(savedProgram);
+}
+
 darkMode();
 validateFormSubmit();
 savePII();
 initPetFilterButtons();
+initProgramTabs();

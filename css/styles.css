@@ -497,7 +497,15 @@ button[type="submit"]:hover {
     gap: var(--space-md);
   }
 
+  .card-group#pet-list {
+    flex-wrap: wrap;
+  }
+
   .card {
     flex: 1;
+  }
+
+  #pet-list .card {
+    flex: 0 1 calc(50% - var(--space-md) / 2);
   }
 }

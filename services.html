@@ -31,35 +31,43 @@
                     <li>Meet & Greet: Arrange an in-person or foster-home meeting with the animal.</li>
                     <li>Finalize Adoption: Complete the adoption agreement, pay the adoption fee (covering spay/neuter, microchip, and core vaccines), and bring your new companion home.</li>
                 </ol>
-                <h3>Meet our adoptable pets</h3>
-                <div aria-label="Pet filter buttons" class="tab-group" id="pet-filter-buttons">
-                    <button type="button" data-filter="all" aria-pressed="true" class="tab-button active">All</button>
-                    <button type="button" data-filter="dogs" aria-pressed="false" class="tab-button">Dogs</button>
-                    <button type="button" data-filter="cats" aria-pressed="false" class="tab-button">Cats</button>
-                </div>
-                <div id="pet-list" class="card-group">
-
-                </div>
+                
         </section>
-        <section>
-                <h2 id="foster">Foster program</h2>
-                    <p>Foster families form the backbone of our rescue because we operate entirely without a traditional kennel facility.</p>
-                    <p>When you foster, you give a dog or cat a calm home environment to decompress and learn social skills.</p>
-                    <p>We provide all the essentials—food, medical care, crates, leashes, and behavioral guidance—while you provide the roof, love, and daily routine until an adoption is finalized.</p>
-        </section>
-        <section>
-                <h2 id="volunteer">Volunteer roles</h2>
-                <figure>
-                    <img src="assets/rescue-volunteer_c.png" alt="Volunteer worker interacting with happy dog">
-                    <figcaption>Our volunteers help rescued dogs feel safe and ready for adoption.</figcaption>
-                </figure>
-                    <ul>
-                        <li>Transport Driver: Pick up animals from regional partner shelters or transport them to veterinary appointments across the metro area.</li>
-                        <li>Adoption Event Assistant: Help set up weekend adoption showcases, handle animals, greet visitors, and answer initial questions from the public.</li>
-                        <li>Administrative & Application Support: Review incoming foster/adoption inquiries, perform vet reference checks, and assist with digital records from home.</li>
-                        <li>Community Outreach & Supply Coordinator: Help organize donation drives, pick up pet food deliveries, and assemble foster supply kits.</li>
-                    </ul>
-        </section>
+        <div aria-label="Choose a program" class="tab-group" id="program-filter-buttons">
+            <button type="button" data-program="adoption" aria-pressed="true" class="tab-button active">Adoption</button>
+            <button type="button" data-program="foster" aria-pressed="false" class="tab-button">Foster</button>
+            <button type="button" data-program="volunteer" aria-pressed="false" class="tab-button">Volunteer</button>
+        </div>
+        <div aria-label="Program content panels" id="program-panels">
+            <section data-panel="adoption" class="tab-panel active">
+                <h2>Meet our adoptable pets</h2>
+                    <div aria-label="Pet filter buttons" class="tab-group" id="pet-filter-buttons">
+                        <button type="button" data-filter="all" aria-pressed="true" class="tab-button active">All</button>
+                        <button type="button" data-filter="dogs" aria-pressed="false" class="tab-button">Dogs</button>
+                        <button type="button" data-filter="cats" aria-pressed="false" class="tab-button">Cats</button>
+                    </div>
+                    <div id="pet-list" class="card-group"></div>
+            </section>
+            <section data-panel="foster" class="tab-panel">
+                    <h2 id="foster">Foster program</h2>
+                        <p>Foster families form the backbone of our rescue because we operate entirely without a traditional kennel facility.</p>
+                        <p>When you foster, you give a dog or cat a calm home environment to decompress and learn social skills.</p>
+                        <p>We provide all the essentials—food, medical care, crates, leashes, and behavioral guidance—while you provide the roof, love, and daily routine until an adoption is finalized.</p>
+            </section>
+            <section data-panel="volunteer" class="tab-panel">
+                    <h2 id="volunteer">Volunteer roles</h2>
+                    <figure>
+                        <img src="assets/rescue-volunteer_c.png" alt="Volunteer worker interacting with happy dog">
+                        <figcaption>Our volunteers help rescued dogs feel safe and ready for adoption.</figcaption>
+                    </figure>
+                        <ul>
+                            <li>Transport Driver: Pick up animals from regional partner shelters or transport them to veterinary appointments across the metro area.</li>
+                            <li>Adoption Event Assistant: Help set up weekend adoption showcases, handle animals, greet visitors, and answer initial questions from the public.</li>
+                            <li>Administrative & Application Support: Review incoming foster/adoption inquiries, perform vet reference checks, and assist with digital records from home.</li>
+                            <li>Community Outreach & Supply Coordinator: Help organize donation drives, pick up pet food deliveries, and assemble foster supply kits.</li>
+                        </ul>
+            </section>
+        </div>
         <section>
             <h2>Ready to get involved?</h2>
             <p>To sign up for one of these options, or to reach out about volunteering, visit our "<a href="contact.html">Contact Us</a>" page.</p>
