@@ -1,10 +1,10 @@
-let pets = [
-    {name: 'Milo', type: 'cat', age: '2 years', description: 'A playful and affectionate tabby cat.'},
-    {name: 'Bella', type: 'dog', age: '3 years', description: 'A friendly and energetic Labrador Retriever.'},
-    {name: 'Luna', type: 'cat', age: '1 year', description: 'A curious and adventurous Siamese cat.'},
-    {name: 'Max', type: 'dog', age: '4 years', description: 'A loyal and protective German Shepherd.'},
-    {name: 'Oliver', type: 'cat', age: '5 years', description: 'A calm and gentle Maine Coon cat.'},
-    {name: 'Daisy', type: 'dog', age: '2 years', description: 'A sweet and playful Beagle.'}
+const pets = [
+    {name: 'Milo', type: 'cats', age: '2 years', description: 'A playful and affectionate tabby cat.'},
+    {name: 'Bella', type: 'dogs', age: '3 years', description: 'A friendly and energetic Labrador Retriever.'},
+    {name: 'Luna', type: 'cats', age: '1 year', description: 'A curious and adventurous Siamese cat.'},
+    {name: 'Max', type: 'dogs', age: '4 years', description: 'A loyal and protective German Shepherd.'},
+    {name: 'Oliver', type: 'cats', age: '5 years', description: 'A calm and gentle Maine Coon cat.'},
+    {name: 'Daisy', type: 'dogs', age: '2 years', description: 'A sweet and playful Beagle.'}
 ]
 
 
@@ -56,6 +56,27 @@ function savePII() {
     }
 }
 
+function renderPets(list) {
+    const petList = document.getElementById('pet-list');
+    if (!petList) return;
+
+    petList.innerHTML = '';
+    list.forEach(pet => {
+        const petCard = document.createElement('div');
+        petCard.classList.add('card');
+        petCard.innerHTML = `
+            <h3>${pet.name}</h3>
+            <p>Age: ${pet.age}</p>
+            <p>${pet.description}</p>
+        `;
+        petList.appendChild(petCard);
+    });
+}
+
+
+
+
 darkMode();
 validateFormSubmit();
 savePII();
+renderPets(pets);
