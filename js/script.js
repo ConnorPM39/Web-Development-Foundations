@@ -32,7 +32,7 @@ const rules = {
         required: false,
         pattern: /^[0-9]{3}-?[0-9]{3}-?[0-9]{4}$/,
         messages: {
-            pattern: 'Please use the format 123-456-7890',
+            pattern: 'Please use the format 123-456-7890.',
         }
     }
 };
@@ -261,7 +261,7 @@ function validateField(id) {
 function validateInterest() {
     const checked  = document.querySelector('input[name="aoi"]:checked');
     if (!checked) {
-        showError('aoi', 'Please choose an are of interest.');
+        showError('aoi', 'Please choose an area of interest.');
         return false;
     }
     clearError('aoi');
@@ -276,13 +276,37 @@ function validateInterest() {
 function validateForm() {
     let isValid = true;
     for (const id in rules) {
-        if (!validateField(id)) 
+        if (!validateField(id)) {
             isValid = false;
+        }
     }
     if (!validateInterest()) {
         isValid = false;
     }
     return isValid;
+}
+
+
+/* This function checks the input field validation at every input */
+function liveValidation () {
+    for (const id in rules) {
+        const input = document.getElementById(id);
+        if (!input) continue;
+        
+        /* This comment is just for me so I don't forget,
+            'blur' is when they click out of field, so this part checks for every input and upon exit */
+        input.addEventListener('blur', () => validateField(id));
+        input.addEventListener('input', () => {
+            if (input.classList.contains('invalid')) {
+                validateField(id);
+            }
+
+        });
+    }
+    const radioInput = document.querySelectorAll('input[name="aoi"]');
+    radioInput.forEach(radio => {
+        radio.addEventListener('change', validateInterest);
+    });    
 }
 
 darkMode();
@@ -292,3 +316,4 @@ initPetFilterButtons();
 initProgramTabs();
 prefillInterest();
 initInterestRadios();
+liveValidation();
