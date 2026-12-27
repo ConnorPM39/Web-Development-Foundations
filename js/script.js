@@ -64,7 +64,7 @@ function validateFormSubmit() {
         const isValid = validateForm();
         if (isValid) {
             console.log('Form submission successful', event);
-            contactForm.submit();
+            showValidSubmit(contactForm);
         }
         else {
             console.log('Form submission prevented due to validation errors', event);
@@ -307,6 +307,22 @@ function liveValidation () {
     radioInput.forEach(radio => {
         radio.addEventListener('change', validateInterest);
     });    
+}
+
+
+/* This function provides thank you message and clears input fields
+    the form is set to save to a place that doesn't exist so this is needed */
+function showValidSubmit(form) {
+    const name = document.getElementById('full_name').value.trim();
+    const successMessage = document.getElementById('form-success');
+    successMessage.textContent = `Thank you, ${name}! We will reach back out to you as soon as possible.`;
+
+    const fields = ['full_name', 'email', 'tele', 'city'];
+    fields.forEach(field => {
+        sessionStorage.removeItem(`contactForm_${field}`);
+        });
+    form.reset();
+    showVolunteerInfo();
 }
 
 darkMode();

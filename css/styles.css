@@ -3,9 +3,12 @@
   /* Was told to pick 2-4 colors, these are the only variables I can think of */
   --color-primary: #0F766E;
   --color-accent: #F28C5B;
-  --color-text: #3A2E2A;
+  --color-text: #2D2521;
   --color-background: #FFF8F0;
   /* Used a contrast checker to confirm readability */
+
+  /* Adding two more colors for errors in validation (1 normal and 1 for dark mode (#FF595E) */
+  --color-error: darkred;
 
   /* Instructions say at most two fonts, I'm going with one.
      I figure using font-family in key places allows for a fallback */
@@ -53,12 +56,13 @@ body {
   
 }
 
-
+/* #3A2E2A #2D2521 */
 body.dark-mode {
   --color-primary: #F28C5B;
   --color-accent: #0F766E;
   --color-text: #FFF8F0;
   --color-background: #3A2E2A;
+  --color-error: #FF595E;
 }
 
 .hidden {
@@ -202,7 +206,7 @@ a{
 }
 
 a:hover {
-    color: #134e4a;
+    color: var(--color-primary);
     text-decoration: none;
 }
 
@@ -400,6 +404,19 @@ form > fieldset:last-child {
   border-top: 2px solid var(--color-primary);
   border-radius: 0;
   margin-bottom: 0;
+}
+
+/* This is in the HTML where as .invalid is the js. Just be aware */
+.error-message {
+  color: var(--color-error);
+  font-size: var(--text-md);
+  margin-top: var(--space-xs);
+  font-weight: bold;
+}
+
+.invalid {
+  border-color: var(--color-error);
+  border-width: 2px;
 }
 
 /* This one is actually for the days of availability on contact.html
