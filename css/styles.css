@@ -56,12 +56,16 @@ body {
   
 }
 
+#dark-mod-button {
+  align-self: flex-start;
+}
+
 /* #3A2E2A #2D2521 */
 body.dark-mode {
   --color-primary: #F28C5B;
   --color-accent: #0F766E;
   --color-text: #FFF8F0;
-  --color-background: #3A2E2A;
+  --color-background: #2D2521;
   --color-error: #FF595E;
 }
 

@@ -46,13 +46,20 @@ function darkMode() {
 
     const button = document.querySelector('#dark-mode-button');
     if (button) {
+        updateDarkModeButton(button, document.body.classList.contains('dark-mode'));
+
         button.addEventListener('click', function() {
-        const isDarkMode = document.body.classList.toggle('dark-mode');
-        localStorage.setItem('dark-mode', isDarkMode ? 'enabled' : 'disabled');
+            const isDarkMode = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('dark-mode', isDarkMode ? 'enabled' : 'disabled');
+            updateDarkModeButton(button, isDarkMode)
         });
     }
 }
 
+function updateDarkModeButton(button, isDark) {
+    button.textContent = isDark ? 'Light mode' : 'Dark mode';
+    button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+}
 
 /* Wiring the submit button so that it does validation and doesn't refresh to an empty page 
 Also uses further defined validation functions below (showError, clearError, validateField) via validateForm */
